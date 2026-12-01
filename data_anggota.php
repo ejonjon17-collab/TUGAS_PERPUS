@@ -1,4 +1,7 @@
 <?php
+session_start();
+echo $_SESSION['username'];
+
 require_once __DIR__ . "/koneksi.php";
 
 $sql = "SELECT * FROM anggota ORDER BY nama_lengkap ASC";
