@@ -2,13 +2,16 @@
 require_once 'koneksi.php';
 
 $username = 'admin';
-$password = 'admin123'; // Ganti dengan password
-$nama_lengkap = 'Administrator'; // Ganti dengan nama lengkap
+$password = 'admin123';
+$nama_lengkap = 'Administrator';
 
 $hash = password_hash($password, PASSWORD_DEFAULT);
 
-$querry = "INSERT INTO users (username, password, nama_lengkap) VALUES (?, ?, ?)";
-$stmt = mysqli_prepare($koneksi, $querry);
+$query = "INSERT INTO users (username, password, nama_lengkap)
+          VALUES (?, ?, ?)";
+
+$stmt = mysqli_prepare($koneksi, $query);
+
 mysqli_stmt_bind_param($stmt, "sss", $username, $hash, $nama_lengkap);
 
 if (mysqli_stmt_execute($stmt)) {
@@ -17,4 +20,5 @@ if (mysqli_stmt_execute($stmt)) {
     echo "Gagal membuat admin: " . mysqli_error($koneksi);
 }
 
+mysqli_stmt_close($stmt);
 ?>
